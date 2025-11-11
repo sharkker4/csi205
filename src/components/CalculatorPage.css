@@ -1,0 +1,27 @@
+/* CalculatorPage specific styles using theme variables */
+.frame {
+  border: 6px solid var(--frame-border);
+  border-radius: var(--card-radius);
+  padding: 68px 36px 36px; /* extra top padding so top-widget doesn't overlap frame border */
+  margin: 30px 0;
+  position: relative;
+  background: var(--frame-bg);
+}
+
+.three-column-layout { display:flex; gap:64px; align-items:flex-start; justify-content:center; width:100%; flex-wrap:nowrap }
+.three-column-layout .card-large { flex: 0 0 33%; max-width: 520px; margin: 0 }
+.center-stack { display:flex; flex-direction:column; align-items:center; gap:12px; position:relative }
+.top-widget { position:absolute; top:-54px; left:50%; transform:translateX(-50%); z-index:4 }
+.center-card { max-width: 260px; margin-top:42px }
+
+.card-large { border: 4px solid var(--frame-border); border-radius: 12px; padding: 26px; background:#fff; box-shadow: 4px 6px 18px rgba(0,0,0,0.08); display:flex; flex-direction:column; justify-content:flex-start; min-height:260px }
+.card-header { text-align:center; color:var(--primary); font-size:30px; font-weight:800; margin-bottom:18px }
+
+.badge-inline { background:#e9eef7; color:var(--primary); padding:8px 10px; border-radius:8px; font-weight:700; margin:0 6px }
+
+@media (max-width: 900px) {
+  .three-column-layout { flex-direction:column; align-items:center }
+  .top-widget { position:static; transform:none }
+  .three-column-layout .card-large { width:100% }
+  
+}

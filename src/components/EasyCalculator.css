@@ -1,0 +1,87 @@
+/* EasyCalculator.css */
+
+.calculator-wrapper {
+  /* ใช้ Grid หรือ Flexbox เพื่อจัดเรียง Display และปุ่ม */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem; 
+  
+  max-width: 300px; /* ลดความกว้างกลับไปเป็น Layout 4 คอลัมน์ */
+  margin: 2rem auto;
+  padding: 1rem;
+  background: #c0c0c0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.3), 0 10px 20px rgba(0,0,0,0.4);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.title {
+  display: none; 
+}
+
+/* 🛑 Display แนวนอน (อยู่บนสุด) 🛑 */
+.display {
+  background: linear-gradient(to top, #ffffff, #e0e0e0); 
+  border: 2px solid #a0a0a0; 
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: right; 
+  min-height: 60px; /* กำหนดความสูงมาตรฐาน */
+  display: flex;
+  align-items: center; /* จัดตัวเลขอยู่กึ่งกลางแนวตั้ง */
+  justify-content: flex-end; /* ชิดขวา */
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.8);
+  overflow: hidden; 
+}
+
+/* 🛑 Grid ปุ่ม: 4 คอลัมน์ 5 แถว 🛑 */
+.buttons.classic-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 คอลัมน์ */
+  gap: 0.6rem;
+}
+
+.calc-btn {
+  /* สไตล์ปุ่มทั่วไป */
+  height: 60px; 
+  font-size: 1.4rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.1s ease-out;
+  background: linear-gradient(to bottom, #f0f0f0, #d0d0d0); 
+  color: #333;
+  box-shadow: 
+    0 3px 5px rgba(0,0,0,0.2), 
+    inset 0 -2px 1px rgba(0,0,0,0.1), 
+    inset 0 2px 1px rgba(255,255,255,0.7);
+  text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+}
+
+/* สไตล์สี (เหมือนเดิม) */
+.calc-btn.op-green {
+  background: linear-gradient(to bottom, #a0d8a0, #70b070); 
+  color: white;
+}
+.calc-btn.control-red {
+  background: linear-gradient(to bottom, #ff9090, #d06060); 
+  color: white;
+}
+.calc-btn.num {
+  background: linear-gradient(to bottom, #e8e8e8, #c8c8c8);
+}
+
+
+/* 🛑 กำหนดขนาดพิเศษ 🛑 */
+
+/* ปุ่ม 0: กินพื้นที่ 2 คอลัมน์ (คอลัมน์ 1 และ 2) */
+.zero-btn {
+    grid-column: span 2; 
+}
+
+/* ปุ่ม . และ = จะถูกจัดเรียงถัดจาก 0 โดยอัตโนมัติ */
+/* .decimal-btn อยู่คอลัมน์ 3 */
+/* .equals-btn-right อยู่คอลัมน์ 4 */

@@ -1,0 +1,87 @@
+.widget {
+  border: 3px solid #222;
+  border-radius: 10px;
+  background: #f8f9fa;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.06);
+  padding: 12px;
+  width: 160px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.widget.small { width: 120px; padding: 6px; }
+.widget-header {
+  background: #f0f0f0; /* light */
+  color: #213547;
+  font-weight: 700;
+  font-size: 22px;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.widget-body { background: #f5f5f5; padding: 6px; border-radius: 4px; border: 1px solid #e0e0e0; }
+.widget-value { font-family: monospace; font-weight: 700; font-size: 20px; color: #222; margin: 6px 0; }
+.widget-controls { display:flex; gap:6px; justify-content:center; margin-top:6px; }
+.btn-red { background:#e53935; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; }
+.btn-gray { background:#757575; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; }
+.btn-green { background:#43a047; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; }
+.badge-inline { display:inline-block; background:#e9ecef; padding:4px 6px; border-radius:4px; font-weight:600; }
+.grid-row { display:flex; gap:16px; flex-wrap:wrap; }
+
+/* Column layout for three big cards */
+.layout-columns { display:flex; gap:24px; align-items:flex-start; }
+.column { flex: 1 1 0; }
+.card-large { border: 4px solid #111; border-radius: 12px; padding: 18px; background:#fff; box-shadow: 4px 6px 18px rgba(0,0,0,0.08); max-width:720px; }
+.card-header { text-align:center; color:#0d47a1; font-size:28px; font-weight:800; margin-bottom:18px; }
+.sub-row { display:flex; gap:12px; }
+.sub-card { flex:1; border:2px solid #ddd; border-radius:8px; padding:10px; background:#f5f5f5; }
+.sub-card .sub-title { color:#2456e6; font-weight:700; font-size:18px; margin-bottom:8px; text-align:center; }
+.sub-card .sub-value { font-size:18px; font-weight:700; text-align:center; margin:8px 0; }
+.center-timer { text-align:center; }
+
+/* stacked main cards layout */
+.main-cards { display:flex; flex-direction:column; gap:18px; align-items:center; }
+
+/* larger buttons look */
+.widget .btn-red, .widget .btn-green, .widget .btn-gray { padding:6px 10px; border-radius:6px; min-width:44px }
+
+/* three-column layout for wide screens */
+.three-column-layout { display:flex; gap:64px; align-items:flex-start; justify-content:center; width:100%; flex-wrap:nowrap; }
+.three-column-layout .card-large { flex: 0 0 33%; max-width: 420px; margin: 0; }
+.three-column-layout .left-card, .three-column-layout .right-card, .three-column-layout .center-stack { flex: 0 0 33%; max-width: 420px; }
+.center-stack { display:flex; flex-direction:column; align-items:center; gap:12px; position:relative; }
+/* place the small widget absolutely above the center card so it's perfectly centered */
+.top-widget { position:absolute; top:-80px; left:50%; transform:translateX(-50%); z-index:4; }
+.center-card { max-width: 260px; margin-top:42px; }
+
+/* framed container around the three-column layout */
+.frame { border: 6px solid #e8e8e8; border-radius: 14px; padding: 48px 36px 36px; margin: 30px 0; position:relative; background:#fff }
+
+/* uniform card sizing */
+.card-large { display:flex; flex-direction:column; justify-content:flex-start; min-height: 260px }
+
+/* High-specificity overrides to ensure layout applies (helps if Bootstrap or other CSS overrides rules) */
+body .frame { border: 6px solid #cfcfcf !important; border-radius: 14px !important; padding: 48px 36px 36px !important; background:#fff !important }
+body .three-column-layout { display:flex !important; gap:64px !important; align-items:flex-start !important; justify-content:center !important; width:100% !important; flex-wrap:nowrap !important }
+body .three-column-layout .card-large { flex: 0 0 33% !important; max-width: 420px !important; margin: 0 !important }
+body .three-column-layout .left-card, body .three-column-layout .right-card, body .three-column-layout .center-stack { flex: 0 0 33% !important; max-width: 420px !important }
+body .center-stack { position:relative !important }
+body .top-widget { position:absolute !important; top:-80px !important; left:50% !important; transform:translateX(-50%) !important; z-index:999 !important }
+body .center-card { max-width: 260px !important; margin-top:42px !important }
+body .card-large { display:flex !important; flex-direction:column !important; justify-content:flex-start !important; min-height:260px !important }
+
+/* card and header polish */
+.card-large { padding: 26px; border-radius: 16px; }
+.card-header { font-size:30px; color:#1e6fff; letter-spacing:0.5px }
+
+/* badge pills (summary values) */
+.badge-inline { background:#e9eef7; color:#0d47a1; padding:8px 10px; border-radius:8px; font-weight:700; margin:0 6px }
+
+/* reduce shadow of center widget to match reference */
+.top-widget { box-shadow: 0 6px 14px rgba(0,0,0,0.12); border-radius:8px }
+
+/* responsive: stack on narrow viewports */
+@media (max-width: 900px) {
+  .three-column-layout { flex-direction:column; align-items:center }
+  .top-widget { transform:none }
+  .three-column-layout .card-large { width:100% }
+}

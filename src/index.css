@@ -1,0 +1,56 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  color: #213547;
+  background-color: #ffffff;
+  /* theme variables */
+  --primary: #1e6fff;
+  --frame-border: #111;
+  --frame-bg: #ffffff;
+  --card-radius: 14px;
+}
+
+a { font-weight: 500; color: #007bff; text-decoration: none }
+a:hover { color: #0056d6 }
+
+body { margin: 0; min-width: 320px; background: #fff }
+
+/* page container centered */
+#root, .container { max-width: 1100px; margin: 0 auto; padding: 2rem 3rem; }
+
+header { padding-top: 1rem; padding-bottom: 0.5rem }
+.display-6 { font-size: 2rem; font-weight: 600; color:#213547; margin-bottom: 0.5rem }
+
+.nav { justify-content: flex-start; margin-bottom: 1rem }
+.nav .nav-link { border-radius: 12px; padding: 0.35rem 0.9rem; }
+
+main { display:flex; justify-content:center; padding-top: 28px }
+
+h2 { text-align:center; font-size:1.6rem; margin: 1rem 0; color:#111 }
+
+footer { text-align:center; padding:2rem 0 3rem; color:#333 }
+
+/* make widget and cards sit nicely in center column */
+.widget, .card-large { margin: 0 auto 1rem; }
+
+/* Button tweaks to match screenshot look */
+.btn-red { background:#c82333 }
+.btn-green { background:#198754 }
+.btn-gray { background:#6c757d }
+
+/* student name big */
+.main-column { width: 100%; max-width: 1100px; }
+.student-big { font-size:2.8rem; margin: 1.6rem 0; font-weight:700 }
+.student-small { font-size:0.9rem; color:#333 }
+
+.card-large { width: auto; }
+
+/* reference screenshots inserted above the frame */
+/* reference screenshots removed */
+
+/* helper spacing for small elements */
+.mt-3 { margin-top:1rem }
+.text-center { text-align:center }
+
